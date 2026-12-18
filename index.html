@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHARM DUNES CASINO — Electronic Maintenance Book (EMB)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        dunes: {
+                            navy: '#16213e',
+                            dark: '#0f172a',
+                            orange: '#e85d2a',
+                            gold: '#f59e0b',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; }
+        .tab-active {
+            border-bottom: 3px solid #e85d2a;
+            color: #16213e;
+            font-weight: 700;
+        }
+        .dash-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+        }
+        .dash-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+        .chip-active {
+            background-color: #16213e !important;
+            color: #ffffff !important;
+            border-color: #16213e !important;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
+            body { background: white; margin: 0; padding: 0; font-size: 11px; }
+            header, nav, button, .no-print, #login-overlay, #view-modal, #update-modal, #toast { display: none !important; }
+            main { padding: 0 !important; max-width: 100% !important; }
+            #tab-daily-report { display: block !important; padding: 0 !important; }
+            #printable-report { border: none !important; box-shadow: none !important; padding: 10px !important; }
+            @page { size: A4 portrait; margin: 10mm; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+    <!-- ================= SECURE LOGIN SCREEN ================= -->
+    <div id="login-overlay" class="fixed inset-0 bg-dunes-dark/95 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+            <div class="bg-dunes-navy p-6 text-white text-center space-y-2">
+                <div class="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto text-dunes-orange text-2xl">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">SHARM DUNES CASINO</h2>
+                <p class="text-xs text-slate-300">Secure Access — Electronic Maintenance Book</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Username</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="login-user" required placeholder="Enter username (e.g., azer)" class="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-dunes-orange">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-key absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="password" id="login-pass" required placeholder="Enter password (e.g., 123)" class="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-dunes-orange">
+                    </div>
+                </div>
+                <div id="login-error" class="text-red-600 text-xs font-semibold text-center hidden">
+                    Invalid Username or Password!
+                </div>
+                <button type="submit" id="login-btn" class="w-full bg-dunes-orange hover:bg-orange-600 text-white py-3 rounded-lg font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> Login to System
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Brand Header -->
+    <header class="bg-dunes-navy text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-2 rounded-lg shadow flex items-center justify-center w-12 h-12">
+                    <svg viewBox="0 0 100 80" class="w-10 h-8">
+                        <circle cx="55" cy="18" r="9" fill="#f59e0b"/>
+                        <path d="M10,60 Q45,55 52,28 Q58,52 90,62 Q50,65 10,60 Z" fill="#e85d2a"/>
+                        <path d="M15,68 Q50,65 85,68" stroke="#e85d2a" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold tracking-widest text-dunes-orange uppercase">SHARM DUNES CASINO</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">ELECTRONIC MAINTENANCE BOOK (EMB)</h1>
+                    <p class="text-xs text-slate-300 hidden sm:block">Centralized Facility & Technical Operations Management System</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden md:block">
+                    <div id="logged-user-display" class="text-xs font-bold text-dunes-orange">---</div>
+                    <div id="live-date" class="text-xs text-slate-300"></div>
+                </div>
+                <button onclick="logoutSystem()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-lg font-semibold text-xs transition flex items-center gap-1.5" title="Lock System">
+                    <i class="fas fa-lock"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <button onclick="switchTab('new-ticket')" class="bg-dunes-orange hover:bg-orange-600 text-white px-4 py-2.5 rounded-lg font-semibold text-sm shadow-md transition flex items-center gap-2">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>New Ticket</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white text-slate-600 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-6 overflow-x-auto">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="tab-active py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 transition">
+                    <i class="fas fa-chart-pie text-dunes-orange"></i> Dashboard & Analytics
+                </button>
+                <button onclick="switchTab('tickets')" id="nav-tickets" class="py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 hover:text-dunes-navy transition">
+                    <i class="fas fa-list-check text-slate-400"></i> Maintenance Requests
+                </button>
+                <button onclick="switchTab('daily-report')" id="nav-daily-report" class="py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 hover:text-dunes-navy transition">
+                    <i class="fas fa-calendar-day text-dunes-orange"></i> Daily Operations Report
+                </button>
+                <button onclick="switchTab('export-center')" id="nav-export-center" class="py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 hover:text-dunes-navy transition">
+                    <i class="fas fa-file-excel text-emerald-600"></i> Excel Reports Center
+                </button>
+                <button onclick="switchTab('new-ticket')" id="nav-new-ticket" class="py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 hover:text-dunes-navy transition">
+                    <i class="fas fa-wrench text-slate-400"></i> Submit New Request
+                </button>
+                <button onclick="switchTab('users')" id="nav-users" class="hidden py-3.5 px-2 text-sm whitespace-nowrap flex items-center gap-2 hover:text-dunes-navy transition">
+                    <i class="fas fa-users-cog text-slate-400"></i> User Management
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="tab-dashboard" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="dash-card p-5 border-l-4 border-l-dunes-navy flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Tickets</p>
+                        <h2 id="kpi-total" class="text-3xl font-extrabold text-dunes-navy mt-1">0</h2>
+                        <p class="text-[11px] text-slate-400 mt-1">All recorded logs</p>
+                    </div>
+                    <div class="p-3.5 bg-slate-100 rounded-xl text-dunes-navy shadow-inner"><i class="fas fa-ticket-alt text-xl"></i></div>
+                </div>
+                <div class="dash-card p-5 border-l-4 border-l-amber-500 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Open / Active</p>
+                        <h2 id="kpi-open" class="text-3xl font-extrabold text-amber-600 mt-1">0</h2>
+                        <p class="text-[11px] text-slate-400 mt-1">Pending action</p>
+                    </div>
+                    <div class="p-3.5 bg-amber-50 rounded-xl text-amber-600 shadow-inner"><i class="fas fa-clock text-xl"></i></div>
+                </div>
+                <div class="dash-card p-5 border-l-4 border-l-emerald-500 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Closed Tickets</p>
+                        <h2 id="kpi-closed" class="text-3xl font-extrabold text-emerald-600 mt-1">0</h2>
+                        <p class="text-[11px] text-slate-400 mt-1">Resolved operations</p>
+                    </div>
+                    <div class="p-3.5 bg-emerald-50 rounded-xl text-emerald-600 shadow-inner"><i class="fas fa-check-circle text-xl"></i></div>
+                </div>
+                <div class="dash-card p-5 border-l-4 border-l-red-600 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Critical Issues</p>
+                        <h2 id="kpi-critical" class="text-3xl font-extrabold text-red-600 mt-1">0</h2>
+                        <p class="text-[11px] text-slate-400 mt-1">High priority alerts</p>
+                    </div>
+                    <div class="p-3.5 bg-red-50 rounded-xl text-red-600 shadow-inner"><i class="fas fa-exclamation-triangle text-xl"></i></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="dash-card p-6 lg:col-span-2">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-dunes-navy text-sm uppercase tracking-wide flex items-center gap-2">
+                            <i class="fas fa-chart-bar text-dunes-orange"></i> Tickets by Department
+                        </h3>
+                        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full">Live Distribution</span>
+                    </div>
+                    <div class="h-80"><canvas id="deptChart"></canvas></div>
+                </div>
+                <div class="dash-card p-6">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-dunes-navy text-sm uppercase tracking-wide flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-dunes-orange"></i> Priority Breakdown
+                        </h3>
+                        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full">Severity</span>
+                    </div>
+                    <div class="h-80 flex items-center justify-center"><canvas id="priorityChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: MAINTENANCE REQUESTS ================= -->
+        <section id="tab-tickets" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2" id="quick-chips">
+                    <button onclick="setQuickFilter('ALL')" data-chip="ALL" class="chip-active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 shadow-sm transition flex items-center gap-1.5">
+                        All Logs <span id="chip-count-all" class="bg-slate-200 text-slate-800 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+                    </button>
+                    <button onclick="setQuickFilter('ACTIVE')" data-chip="ACTIVE" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-amber-700 hover:bg-amber-50 shadow-sm transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Active / Open <span id="chip-count-active" class="bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+                    </button>
+                    <button onclick="setQuickFilter('CRITICAL')" data-chip="CRITICAL" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-red-700 hover:bg-red-50 shadow-sm transition flex items-center gap-1.5">
+                        <i class="fas fa-fire text-red-500"></i> Critical <span id="chip-count-critical" class="bg-red-100 text-red-800 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+                    </button>
+                    <button onclick="setQuickFilter('CLOSED')" data-chip="CLOSED" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-emerald-700 hover:bg-emerald-50 shadow-sm transition flex items-center gap-1.5">
+                        <i class="fas fa-check text-emerald-600"></i> Resolved <span id="chip-count-closed" class="bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="bg-white border border-slate-200 rounded-lg p-1 flex items-center shadow-sm">
+                        <button onclick="setViewMode('table')" id="btn-view-table" class="px-2.5 py-1 rounded text-xs font-bold bg-dunes-navy text-white transition" title="Table View">
+                            <i class="fas fa-table mr-1"></i> Table
+                        </button>
+                        <button onclick="setViewMode('cards')" id="btn-view-cards" class="px-2.5 py-1 rounded text-xs font-bold text-slate-500 hover:text-dunes-navy transition" title="Cards View">
+                            <i class="fas fa-th-large mr-1"></i> Cards
+                        </button>
+                    </div>
+                    <button onclick="switchTab('export-center')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                        <i class="fas fa-file-excel"></i> Excel Reports
+                    </button>
+                </div>
+            </div>
+            <div class="dash-card p-4 flex flex-wrap items-center gap-3">
+                <div class="relative flex-1 min-w-[220px]">
+                    <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" onkeyup="renderTicketsView()" placeholder="Search Ticket #, Asset, Location, Reporter..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-dunes-orange">
+                </div>
+                <select id="filter-dept" onchange="renderTicketsView()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold bg-white focus:outline-none focus:border-dunes-orange">
+                    <option value="ALL">All Departments</option>
+                </select>
+                <select id="filter-status" onchange="renderTicketsView()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold bg-white focus:outline-none focus:border-dunes-orange">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Waiting for Parts">Waiting for Parts</option>
+                    <option value="Waiting for Vendor">Waiting for Vendor</option>
+                    <option value="On Hold">On Hold</option>
+                    <option value="Closed">Closed</option>
+                </select>
+                <select id="filter-priority" onchange="renderTicketsView()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold bg-white focus:outline-none focus:border-dunes-orange">
+                    <option value="ALL">All Priorities</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-dunes-orange font-semibold px-2 py-1" title="Clear Filters">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+            <div id="tickets-table-container" class="dash-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-dunes-navy text-white text-[11px] uppercase tracking-wider">
+                                <th class="py-3.5 px-4">Ticket / Time</th>
+                                <th class="py-3.5 px-4">Department & Reporter</th>
+                                <th class="py-3.5 px-4">Asset & Location</th>
+                                <th class="py-3.5 px-4">Fault & Description</th>
+                                <th class="py-3.5 px-4">Priority</th>
+                                <th class="py-3.5 px-4">Assigned & SLA</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tickets-table-body" class="divide-y divide-slate-200 text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="tickets-cards-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ================= TAB: DAILY OPERATIONS REPORT ================= -->
+        <section id="tab-daily-report" class="hidden space-y-4 max-w-5xl mx-auto">
+            <div class="dash-card p-4 flex flex-wrap items-center justify-between gap-4 no-print">
+                <div>
+                    <h2 class="text-base font-bold text-dunes-navy">Daily Operations Report</h2>
+                    <p class="text-xs text-slate-500">Automatically loaded with today's Cairo date & synced directly from database</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Report Date</label>
+                        <input type="date" id="report-date-picker" onchange="renderDailyReport()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white focus:outline-none focus:border-dunes-orange">
+                    </div>
+                    <button onclick="setTodayInDailyReport(true)" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 mt-4 transition shadow-sm" title="Reset to Today's Date">
+                        <i class="fas fa-calendar-check"></i> Today
+                    </button>
+                    <button onclick="fetchFromGoogleSheets(true)" id="btn-sync-daily" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 mt-4 transition shadow-sm" title="Pull latest tickets from Google Sheets">
+                        <i class="fas fa-sync-alt"></i> Sync Sheets
+                    </button>
+                    <button onclick="window.print()" class="bg-dunes-navy hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 mt-4 transition shadow-sm">
+                        <i class="fas fa-print"></i> Print Report
+                    </button>
+                </div>
+            </div>
+
+            <div id="printable-report" class="dash-card p-6 space-y-4 text-xs">
+                <div class="border-b border-slate-200 pb-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-base font-bold text-dunes-navy">SHARM DUNES CASINO</h3>
+                        <p class="text-[11px] text-slate-500">Daily Technical & Facility Operations Maintenance Report</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Report Date (Cairo)</div>
+                        <div id="report-display-date" class="text-sm font-extrabold text-dunes-orange">---</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-[10px] text-slate-500 font-bold uppercase">Total Tickets</div>
+                        <div id="rep-total" class="text-xl font-extrabold text-dunes-navy mt-0.5">0</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-[10px] text-amber-600 font-bold uppercase">Active / Open</div>
+                        <div id="rep-open" class="text-xl font-extrabold text-amber-600 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        <div class="text-[10px] text-emerald-600 font-bold uppercase">Resolved / Closed</div>
+                        <div id="rep-closed" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold text-dunes-navy uppercase tracking-wider">Daily Activity Log</h4>
+                    <div class="border rounded-xl overflow-hidden">
+                        <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 uppercase tracking-wider">
+                                    <th class="py-2.5 px-3">Ticket No</th>
+                                    <th class="py-2.5 px-3">Time</th>
+                                    <th class="py-2.5 px-3">Department</th>
+                                    <th class="py-2.5 px-3">Asset / Item</th>
+                                    <th class="py-2.5 px-3">Fault Description</th>
+                                    <th class="py-2.5 px-3">Assigned</th>
+                                    <th class="py-2.5 px-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 pt-6 text-[11px]">
+                    <div class="border-t border-slate-300 pt-2">
+                        <div class="font-bold text-slate-700">Maintenance Supervisor</div>
+                        <div class="text-slate-400 mt-0.5">Signature & Stamp</div>
+                    </div>
+                    <div class="border-t border-slate-300 pt-2 text-right">
+                        <div class="font-bold text-slate-700">Operations Management</div>
+                        <div class="text-slate-400 mt-0.5">Signature & Stamp</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: PROFESSIONAL EXCEL EXPORT CENTER ================= -->
+        <section id="tab-export-center" class="hidden space-y-6 max-w-5xl mx-auto">
+            <div class="dash-card p-6 bg-gradient-to-br from-dunes-navy to-slate-900 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Professional Reporting</span>
+                        <h2 class="text-2xl font-black mt-2">Sharm Dunes Casino — Excel Export Center</h2>
+                        <p class="text-xs text-slate-300 mt-1">Export beautifully styled Excel sheets complete with KPI summaries, department breakdowns, and full ticket logs.</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-2xl border border-white/10 text-center">
+                        <div class="text-[10px] uppercase font-bold text-dunes-orange">Total System Logs</div>
+                        <div id="export-total-badge" class="text-2xl font-black">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="dash-card p-6 flex flex-col justify-between space-y-4 border-t-4 border-t-emerald-600">
+                    <div>
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <h3 class="font-bold text-dunes-navy text-base">Master Operations Report</h3>
+                        <p class="text-xs text-slate-500 mt-1">Exports all maintenance tickets with complete details, department breakdown summary table, and executive styling.</p>
+                    </div>
+                    <button id="btn-export-master" onclick="exportMasterExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-md">
+                        <i class="fas fa-download"></i> Export Master Sheet (.xls)
+                    </button>
+                </div>
+                <div class="dash-card p-6 flex flex-col justify-between space-y-4 border-t-4 border-t-amber-500">
+                    <div>
+                        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="font-bold text-dunes-navy text-base">Active & Pending Report</h3>
+                        <p class="text-xs text-slate-500 mt-1">Exports only open, in-progress, and critical pending tickets requiring immediate action and follow-up.</p>
+                    </div>
+                    <button onclick="exportActiveExcel()" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-md">
+                        <i class="fas fa-download"></i> Export Active Sheet (.xls)
+                    </button>
+                </div>
+                <div class="dash-card p-6 flex flex-col justify-between space-y-4 border-t-4 border-t-dunes-navy">
+                    <div>
+                        <div class="w-12 h-12 bg-slate-100 text-dunes-navy rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="font-bold text-dunes-navy text-base">Department Analysis Sheet</h3>
+                        <p class="text-xs text-slate-500 mt-1">Exports structured analytical tables categorized by department performance, severity, and resolution times.</p>
+                    </div>
+                    <button id="btn-export-analytics" onclick="exportDeptSummaryExcel()" class="w-full bg-dunes-navy hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-md">
+                        <i class="fas fa-download"></i> Export Analytics (.xls)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: SUBMIT NEW TICKET ================= -->
+        <section id="tab-new-ticket" class="hidden max-w-4xl mx-auto">
+            <div class="dash-card overflow-hidden">
+                <div class="bg-dunes-navy px-6 py-4 text-white flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-bold">New Maintenance Request</h2>
+                        <p class="text-xs text-slate-300">Log a new technical or facility fault into the Electronic Maintenance Book</p>
+                    </div>
+                    <span id="preview-ticket-no" class="bg-dunes-orange px-3 py-1 rounded text-xs font-bold tracking-wider">DUN-2026-0001</span>
+                </div>
+                <form id="new-ticket-form" onsubmit="handleCreateTicket(event)" class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Reported By (Name) *</label>
+                            <input type="text" id="inp-reporter" required placeholder="e.g., Mr. Azer / Mr. Karim" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Department *</label>
+                            <select id="inp-dept" required class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dunes-orange"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Asset / Item Name *</label>
+                            <input type="text" id="inp-asset-name" required placeholder="e.g., MikroTik Router, Printer, AC Unit" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Location *</label>
+                            <input type="text" id="inp-location" required placeholder="e.g., Server Room, Reception, Staff Housing" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fault Type *</label>
+                            <select id="inp-fault-type" required class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dunes-orange">
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Network">Network / Connectivity</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Electrical">Electrical / UPS</option>
+                                <option value="HVAC / AC">HVAC / Air Conditioning</option>
+                                <option value="Display / LED">Display / LED</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Priority *</label>
+                            <select id="inp-priority" required class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dunes-orange">
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical (Immediate Action)</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Assign To Team</label>
+                            <select id="inp-assigned" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dunes-orange">
+                                <option value="IT">IT Department</option>
+                                <option value="Engineering">Engineering Department</option>
+                                <option value="Surveillance">Surveillance / CCTV</option>
+                                <option value="Slots Tech">Slots Technical</option>
+                                <option value="External Vendor">External Vendor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fault Description *</label>
+                        <textarea id="inp-desc" rows="3" required placeholder="Describe the issue clearly..." class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-dunes-orange"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2 border-t border-slate-100">
+                        <button type="button" onclick="switchTab('dashboard')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-lg bg-dunes-orange hover:bg-orange-600 text-white text-sm font-bold shadow-md transition flex items-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Submit Ticket
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: USER MANAGEMENT (ADMIN ONLY) ================= -->
+        <section id="tab-users" class="hidden max-w-5xl mx-auto space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="dash-card overflow-hidden">
+                    <div class="bg-dunes-navy px-5 py-4 text-white">
+                        <h3 class="font-bold text-base">Create New User</h3>
+                        <p class="text-xs text-slate-300">Assign system login & permissions</p>
+                    </div>
+                    <form onsubmit="handleAddUser(event)" class="p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name *</label>
+                            <input type="text" id="new-u-fullname" required placeholder="e.g., Karim Hassan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Username *</label>
+                            <input type="text" id="new-u-name" required placeholder="e.g., karim" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password *</label>
+                            <input type="password" id="new-u-pass" required placeholder="••••••••" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-dunes-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Role / Permission *</label>
+                            <select id="new-u-role" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-dunes-orange">
+                                <option value="Staff">Staff (Create & View Only)</option>
+                                <option value="Supervisor">Supervisor (Update, Close & Reports)</option>
+                                <option value="Admin">Admin (Full Control, Delete & Users)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Department Scope (Optional)</label>
+                            <select id="new-u-dept" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-dunes-orange">
+                                <option value="ALL">All Departments</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-dunes-orange hover:bg-orange-600 text-white py-2.5 rounded-lg font-bold text-sm transition">
+                            <i class="fas fa-user-plus mr-1"></i> Add User
+                        </button>
+                    </form>
+                </div>
+
+                <div class="dash-card overflow-hidden md:col-span-2">
+                    <div class="bg-dunes-navy px-5 py-4 text-white flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-base">System Users & Permissions</h3>
+                            <p class="text-xs text-slate-300">Manage authorized personnel & department access</p>
+                        </div>
+                        <span id="users-count-badge" class="bg-white/20 px-2.5 py-0.5 rounded text-xs font-bold">0 Users</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 uppercase tracking-wider">
+                                    <th class="py-3 px-4">Full Name</th>
+                                    <th class="py-3 px-4">Username</th>
+                                    <th class="py-3 px-4">Role & Scope</th>
+                                    <th class="py-3 px-4 text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= MODAL: QUICK VIEW TICKET DETAILS ================= -->
+    <div id="view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+            <div class="bg-dunes-navy text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <span id="view-ticket-no" class="bg-dunes-orange px-2.5 py-1 rounded text-xs font-mono font-bold">DUN-2026-0000</span>
+                    <span id="view-ticket-dept" class="text-xs text-slate-300 font-semibold">---</span>
+                </div>
+                <button onclick="closeViewModal()" class="text-slate-300 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+                    <div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Asset / Equipment</div>
+                        <div id="view-asset" class="text-base font-extrabold text-dunes-navy mt-0.5">---</div>
+                        <div id="view-location" class="text-slate-500 mt-0.5"><i class="fas fa-map-marker-alt text-dunes-orange mr-1"></i> ---</div>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <div id="view-status"></div>
+                        <div id="view-priority"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Issue Description</div>
+                    <div id="view-desc" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed break-words whitespace-pre-line">---</div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 bg-slate-50/70 p-3 rounded-xl border border-slate-100">
+                    <div>
+                        <span class="text-slate-400 block text-[10px] uppercase font-bold">Reported By</span>
+                        <span id="view-reporter" class="font-bold text-slate-700">---</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px] uppercase font-bold">Date & Time</span>
+                        <span id="view-date" class="font-mono text-slate-700">---</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px] uppercase font-bold">Assigned Team</span>
+                        <span id="view-assigned" class="font-bold text-dunes-navy">---</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px] uppercase font-bold">Response / SLA</span>
+                        <span id="view-sla" class="font-mono font-bold text-emerald-700">---</span>
+                    </div>
+                </div>
+                <div id="view-closure-box" class="hidden bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-700 uppercase block">Resolved By</span>
+                        <span id="view-closed-by" class="font-bold text-emerald-900">---</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold text-emerald-700 uppercase block">Closure Date</span>
+                        <span id="view-closure-date" class="font-mono text-emerald-900">---</span>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeViewModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 font-bold hover:bg-slate-50">Close</button>
+                    <button id="view-edit-btn" class="hidden px-4 py-2 rounded-lg bg-dunes-navy text-white font-bold hover:bg-slate-800">
+                        <i class="fas fa-edit mr-1"></i> Update Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: UPDATE / CLOSE TICKET ================= -->
+    <div id="update-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
+            <div class="bg-dunes-navy text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-base">Update Maintenance Ticket</h3>
+                    <p id="modal-ticket-id" class="text-xs text-dunes-orange font-mono font-bold"></p>
+                </div>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <form id="update-ticket-form" onsubmit="handleUpdateTicket(event)" class="p-6 space-y-4">
+                <input type="hidden" id="upd-ticket-no">
+                
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+                    <div class="font-bold text-slate-700" id="modal-asset-info"></div>
+                    <div class="text-slate-600 break-words whitespace-pre-line" id="modal-desc-info"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status</label>
+                        <select id="upd-status" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="Open">Open</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Waiting for Parts">Waiting for Parts</option>
+                            <option value="Waiting for Vendor">Waiting for Vendor</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Assigned To</label>
+                        <select id="upd-assigned" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="IT">IT</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Surveillance">Surveillance</option>
+                            <option value="Slots Tech">Slots Tech</option>
+                            <option value="External Vendor">External Vendor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Start Time</label>
+                        <input type="time" id="upd-start" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Finish Time</label>
+                        <input type="time" id="upd-finish" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Closed By (Technician)</label>
+                        <input type="text" id="upd-closed-by" placeholder="e.g., Mr. Azer" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Closure Date</label>
+                        <input type="date" id="upd-closure-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-3 border-t">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border text-sm font-semibold text-slate-600">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-dunes-navy hover:bg-slate-800 text-white text-sm font-bold">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-dunes-navy text-white px-5 py-3 rounded-lg shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toast-msg">Action completed!</span>
+    </div>
+
+    <!-- ================= SECURE JAVASCRIPT LOGIC ================= -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxmFz2pmZgIvqIC0xXbb1siydTRxArhA6BKbdNAQkaI230FsgizPnHAv_7Q4YCVhIR/exec"; 
+        const DEPARTMENTS = [
+            "IT", "Surveillance", "Slots", "Tables Games", "Cage", 
+            "Count Room", "Security", "F&B", "Kitchen", "Housekeeping", 
+            "Engineering", "HR", "Finance", "Administration", "GM", 
+            "GM Local", "Reception"
+        ];
+        const STATUSES = ["Open", "Assigned", "In Progress", "Waiting for Parts", "Waiting for Vendor", "On Hold", "Closed"];
+        const PRIORITIES = ["Critical", "High", "Medium", "Low"];
+        const DEFAULT_ADMIN = { username: "azer", password: "123", role: "Admin", deptScope: "ALL", fullName: "Azer Talaat" };
+        let usersList = JSON.parse(localStorage.getItem('dunes_emb_users')) || [DEFAULT_ADMIN];
+        let currentUser = JSON.parse(sessionStorage.getItem('dunes_current_user')) || null;
+        
+        let tickets = JSON.parse(localStorage.getItem('dunes_emb_tickets')) || [];
+        let currentViewMode = 'table';
+        let currentQuickFilter = 'ALL';
+        let deptChartInst = null;
+        let priorityChartInst = null;
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getPermissions(user = currentUser) {
+            const role = user ? user.role : 'Guest';
+            return {
+                isAdmin: role === 'Admin',
+                canUpdate: role === 'Admin' || role === 'Supervisor',
+                canDelete: role === 'Admin',
+                canManageUsers: role === 'Admin',
+                canExportMaster: role === 'Admin' || role === 'Supervisor',
+                canExportAnalytics: role === 'Admin' || role === 'Supervisor'
+            };
+        }
+
+        function getScopedTickets() {
+            if (!currentUser || currentUser.role === 'Admin' || !currentUser.deptScope || currentUser.deptScope === 'ALL') {
+                return tickets;
+            }
+            return tickets.filter(t => t.dept === currentUser.deptScope);
+        }
+
+        function formatDisplayDate(rawVal, mode = 'auto') {
+            if (!rawVal) return "";
+            let str = String(rawVal).trim();
+            str = str.replace(/\s*\([^)]*\)?/g, '');
+            str = str.replace(/\s*GMT[+-]\d{4}/gi, '');
+            str = str.trim();
+
+            if (!str || str === '-' || str.toLowerCase() === 'pending') return str;
+
+            if (mode === 'duration' || /\b1899\b/.test(str)) {
+                const timeMatch = str.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
+                if (timeMatch) {
+                    const parts = timeMatch[1].split(':');
+                    const hh = String(parts[0]).padStart(2, '0');
+                    const mm = String(parts[1]).padStart(2, '0');
+                    const ss = parts[2] ? String(parts[2]).padStart(2, '0') : '00';
+                    return `${hh}:${mm}:${ss}`;
+                }
+                return "";
+            }
+
+            const parsed = new Date(str);
+            if (!isNaN(parsed.getTime())) {
+                const c = getCairoDateTime(parsed);
+                if (mode === 'date') return c.dateStr;
+                if (mode === 'datetime') return c.fullStr;
+                return str.includes(':') ? c.fullStr : c.dateStr;
+            }
+
+            return str;
+        }
+
+        function getCairoDateTime(dateObj = new Date()) {
+            const options = {
+                timeZone: 'Africa/Cairo',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            };
+            const formatter = new Intl.DateTimeFormat('en-GB', options);
+            const parts = formatter.formatToParts(dateObj);
+            const partMap = {};
+            parts.forEach(p => partMap[p.type] = p.value);
+            
+            return {
+                year: partMap.year,
+                month: partMap.month,
+                day: partMap.day,
+                hour: partMap.hour,
+                minute: partMap.minute,
+                dateStr: `${partMap.year}-${partMap.month}-${partMap.day}`,
+                fullStr: `${partMap.year}-${partMap.month}-${partMap.day} ${partMap.hour}:${partMap.minute}`
+            };
+        }
+
+        function setTodayInDailyReport(syncFromSheets = false) {
+            const todayCairo = getCairoDateTime().dateStr;
+            const picker = document.getElementById('report-date-picker');
+            if (picker) picker.value = todayCairo;
+            if (syncFromSheets && GOOGLE_SCRIPT_URL) {
+                fetchFromGoogleSheets(true);
+            } else {
+                renderDailyReport();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            if (currentUser) {
+                applySessionUI(currentUser);
+            }
+            document.getElementById('live-date').textContent = new Date().toLocaleDateString('en-GB', {
+                timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+
+            setTodayInDailyReport(false);
+            refreshAllViews();
+
+            if (GOOGLE_SCRIPT_URL) {
+                fetchUsersFromSheets();
+                fetchFromGoogleSheets(false);
+            }
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim().toLowerCase();
+            const p = document.getElementById('login-pass').value.trim();
+            const errDiv = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+            loginBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Checking...`;
+            if (GOOGLE_SCRIPT_URL) {
+                await fetchUsersFromSheets();
+            }
+            const matched = usersList.find(user => user.username.toLowerCase() === u && user.password === p);
+            if (matched) {
+                const normalizedUser = { ...matched, deptScope: matched.deptScope || 'ALL' };
+                currentUser = normalizedUser;
+                sessionStorage.setItem('dunes_current_user', JSON.stringify(normalizedUser));
+                applySessionUI(normalizedUser);
+                errDiv.classList.add('hidden');
+                showToast(`Welcome, ${normalizedUser.fullName}!`);
+            } else {
+                errDiv.textContent = "Invalid Username or Password!";
+                errDiv.classList.remove('hidden');
+            }
+            loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login to System`;
+        }
+
+        function applySessionUI(user) {
+            const perms = getPermissions(user);
+            document.getElementById('login-overlay').classList.add('hidden');
+            const scopeText = user.deptScope && user.deptScope !== 'ALL' ? ` • ${user.deptScope}` : '';
+            document.getElementById('logged-user-display').textContent = `${user.fullName} (${user.role}${scopeText})`;
+
+            const navUsers = document.getElementById('nav-users');
+            if (perms.canManageUsers) {
+                navUsers.classList.remove('hidden');
+            } else {
+                navUsers.classList.add('hidden');
+            }
+
+            const btnMaster = document.getElementById('btn-export-master');
+            const btnAnalytics = document.getElementById('btn-export-analytics');
+            if (btnMaster) {
+                btnMaster.disabled = !perms.canExportMaster;
+                btnMaster.classList.toggle('opacity-50', !perms.canExportMaster);
+                btnMaster.classList.toggle('cursor-not-allowed', !perms.canExportMaster);
+            }
+            if (btnAnalytics) {
+                btnAnalytics.disabled = !perms.canExportAnalytics;
+                btnAnalytics.classList.toggle('opacity-50', !perms.canExportAnalytics);
+                btnAnalytics.classList.toggle('cursor-not-allowed', !perms.canExportAnalytics);
+            }
+
+            const inpDept = document.getElementById('inp-dept');
+            if (inpDept && user.role === 'Staff' && user.deptScope && user.deptScope !== 'ALL') {
+                inpDept.value = user.deptScope;
+            }
+
+            refreshAllViews();
+            renderUsersTable();
+        }
+
+        function logoutSystem() {
+            currentUser = null;
+            sessionStorage.removeItem('dunes_current_user');
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-overlay').classList.remove('hidden');
+            switchTab('dashboard');
+            showToast("System locked.");
+        }
+
+        function handleAddUser(e) {
+            e.preventDefault();
+            if (!getPermissions().canManageUsers) {
+                showToast("Admins only can add users!");
+                return;
+            }
+            const newUser = {
+                fullName: document.getElementById('new-u-fullname').value.trim(),
+                username: document.getElementById('new-u-name').value.trim().toLowerCase(),
+                password: document.getElementById('new-u-pass').value.trim(),
+                role: document.getElementById('new-u-role').value,
+                deptScope: document.getElementById('new-u-dept').value || 'ALL'
+            };
+            if (usersList.some(user => user.username === newUser.username)) {
+                showToast("Username already exists!");
+                return;
+            }
+            usersList.push(newUser);
+            localStorage.setItem('dunes_emb_users', JSON.stringify(usersList));
+            renderUsersTable();
+            if (GOOGLE_SCRIPT_URL) {
+                sendToGoogleSheets('addUser', { user: newUser });
+            }
+            e.target.reset();
+            showToast(`User ${newUser.username} created & saved!`);
+        }
+
+        function deleteUser(username) {
+            if (!getPermissions().canManageUsers) return;
+            if (username === DEFAULT_ADMIN.username) {
+                showToast("Cannot delete the primary Super Admin!");
+                return;
+            }
+            if (currentUser && currentUser.username.toLowerCase() === username.toLowerCase()) {
+                showToast("You cannot delete your own active account!");
+                return;
+            }
+            usersList = usersList.filter(u => u.username !== username);
+            localStorage.setItem('dunes_emb_users', JSON.stringify(usersList));
+            renderUsersTable();
+            showToast(`User ${username} removed.`);
+        }
+
+        function getRoleBadge(role) {
+            if (role === 'Admin') return 'bg-purple-100 text-purple-800';
+            if (role === 'Supervisor') return 'bg-amber-100 text-amber-800';
+            return 'bg-blue-100 text-blue-800';
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('users-table-body');
+            if(!tbody) return;
+            document.getElementById('users-count-badge').textContent = `${usersList.length} Users`;
+            tbody.innerHTML = usersList.map(u => {
+                const scope = u.deptScope && u.deptScope !== 'ALL' ? ` • ${u.deptScope}` : ' • All Depts';
+                const isProtected = u.username === DEFAULT_ADMIN.username || (currentUser && currentUser.username.toLowerCase() === u.username.toLowerCase());
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-bold text-slate-700">${escapeHtml(u.fullName)}</td>
+                    <td class="py-3 px-4 font-mono text-dunes-navy">${escapeHtml(u.username)}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${getRoleBadge(u.role)}">
+                            ${escapeHtml(u.role)}${escapeHtml(scope)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        ${!isProtected ? 
+                            `<button onclick="deleteUser('${escapeHtml(u.username)}')" class="text-red-500 hover:text-red-700 font-semibold"><i class="fas fa-trash"></i> Delete</button>` : 
+                            `<span class="text-slate-400 italic">${u.username === DEFAULT_ADMIN.username ? 'Primary Admin' : 'Current User'}</span>`}
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function populateDropdowns() {
+            const deptSelect = document.getElementById('inp-dept');
+            const filterDept = document.getElementById('filter-dept');
+            const newUserDept = document.getElementById('new-u-dept');
+            if(!deptSelect) return;
+            deptSelect.innerHTML = '';
+            if (filterDept) filterDept.innerHTML = '<option value="ALL">All Departments</option>';
+            if (newUserDept) newUserDept.innerHTML = '<option value="ALL">All Departments</option>';
+
+            DEPARTMENTS.forEach(d => {
+                deptSelect.innerHTML += `<option value="${d}">${d}</option>`;
+                if(filterDept) filterDept.innerHTML += `<option value="${d}">${d}</option>`;
+                if(newUserDept) newUserDept.innerHTML += `<option value="${d}">${d}</option>`;
+            });
+        }
+
+        function switchTab(tabId) {
+            if (tabId === 'users' && !getPermissions().canManageUsers) {
+                showToast("Access denied: Admins only.");
+                tabId = 'dashboard';
+            }
+            ['dashboard', 'tickets', 'daily-report', 'export-center', 'new-ticket', 'users'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if(el) el.classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                if(navBtn) {
+                    navBtn.classList.remove('tab-active');
+                    navBtn.querySelector('i').classList.remove('text-dunes-orange');
+                }
+            });
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            if(activeTab) activeTab.classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.querySelector('i').classList.add('text-dunes-orange');
+            }
+            if (tabId === 'new-ticket') {
+                document.getElementById('preview-ticket-no').textContent = generateNextTicketNo();
+            } else if (tabId === 'daily-report') {
+                setTodayInDailyReport(false);
+                if (GOOGLE_SCRIPT_URL) fetchFromGoogleSheets(false);
+            } else if (tabId === 'tickets') {
+                renderTicketsView();
+            } else if (tabId === 'dashboard') {
+                renderCharts();
+            }
+        }
+
+        function generateNextTicketNo() {
+            const nextNum = tickets.length + 1;
+            return `DUN-2026-${String(nextNum).padStart(4, '0')}`;
+        }
+
+        function refreshAllViews() {
+            updateKPIs();
+            renderCharts();
+            renderTicketsView();
+            renderDailyReport();
+        }
+
+        function updateKPIs() {
+            const scoped = getScopedTickets();
+            const total = scoped.length;
+            const closed = scoped.filter(t => t.status === 'Closed').length;
+            const open = total - closed;
+            const critical = scoped.filter(t => t.priority === 'Critical').length;
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-open').textContent = open;
+            document.getElementById('kpi-closed').textContent = closed;
+            document.getElementById('kpi-critical').textContent = critical;
+            const expTotal = document.getElementById('export-total-badge');
+            if(expTotal) expTotal.textContent = total;
+            const cAll = document.getElementById('chip-count-all');
+            const cAct = document.getElementById('chip-count-active');
+            const cCrit = document.getElementById('chip-count-critical');
+            const cClos = document.getElementById('chip-count-closed');
+            if(cAll) cAll.textContent = total;
+            if(cAct) cAct.textContent = open;
+            if(cCrit) cCrit.textContent = critical;
+            if(cClos) cClos.textContent = closed;
+        }
+
+        function renderCharts() {
+            const scoped = getScopedTickets();
+            const deptCounts = DEPARTMENTS.map(d => scoped.filter(t => t.dept === d).length);
+            
+            const barColors = [
+                '#e85d2a', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', 
+                '#ec4899', '#6366f1', '#14b8a6', '#f43f5e', '#84cc16',
+                '#06b6d4', '#d946ef', '#f97316', '#0ea5e9', '#64748b'
+            ];
+            const deptCanvas = document.getElementById('deptChart');
+            if (deptCanvas) {
+                if (deptChartInst) deptChartInst.destroy();
+                deptChartInst = new Chart(deptCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: DEPARTMENTS,
+                        datasets: [{
+                            label: 'Tickets',
+                            data: deptCounts,
+                            backgroundColor: barColors,
+                            borderRadius: 6,
+                            maxBarThickness: 32
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+                            x: { ticks: { font: { size: 11, weight: '600' } }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+            const prioCounts = PRIORITIES.map(p => scoped.filter(t => t.priority === p).length);
+            const prioCanvas = document.getElementById('priorityChart');
+            if (prioCanvas) {
+                if (priorityChartInst) priorityChartInst.destroy();
+                priorityChartInst = new Chart(prioCanvas, {
+                    type: 'pie',
+                    data: {
+                        labels: PRIORITIES,
+                        datasets: [{
+                            data: prioCounts,
+                            backgroundColor: ['#dc2626', '#f59e0b', '#84cc16', '#3b82f6'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12, weight: '600' } } } }
+                    }
+                });
+            }
+        }
+
+        function renderDailyReport() {
+            const picker = document.getElementById('report-date-picker');
+            if (!picker) return;
+            if (!picker.value) picker.value = getCairoDateTime().dateStr;
+            const selectedDate = picker.value;
+
+            const dateDisplay = document.getElementById('report-display-date');
+            if (dateDisplay) dateDisplay.textContent = selectedDate;
+
+            const scoped = getScopedTickets();
+            const dayTickets = scoped.filter(t => {
+                if (!t.dateReported) return false;
+                const cleanDate = formatDisplayDate(t.dateReported, 'date');
+                return cleanDate === selectedDate;
+            });
+
+            const total = dayTickets.length;
+            const closed = dayTickets.filter(t => t.status === 'Closed').length;
+            const open = total - closed;
+
+            document.getElementById('rep-total').textContent = total;
+            document.getElementById('rep-open').textContent = open;
+            document.getElementById('rep-closed').textContent = closed;
+
+            const tbody = document.getElementById('report-table-body');
+            if (!tbody) return;
+
+            if (dayTickets.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 font-medium">No maintenance tickets recorded for ${escapeHtml(selectedDate)}.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = dayTickets.map(t => {
+                const cleanDate = formatDisplayDate(t.dateReported, 'datetime');
+                let timeOnly = "";
+                const timeMatch = cleanDate.match(/(\d{1,2}:\d{2})/);
+                if (timeMatch) timeOnly = timeMatch[1];
+
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-3 font-mono font-bold text-dunes-navy">${escapeHtml(t.ticketNo)}</td>
+                    <td class="py-2 px-3 text-slate-500 font-mono">${escapeHtml(timeOnly || cleanDate)}</td>
+                    <td class="py-2 px-3"><span class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">${escapeHtml(t.dept)}</span></td>
+                    <td class="py-2 px-3 font-bold text-slate-700">${escapeHtml(t.assetName)}</td>
+                    <td class="py-2 px-3 break-words whitespace-pre-line max-w-[260px]" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</td>
+                    <td class="py-2 px-3 font-medium">${escapeHtml(t.assignedTo)}</td>
+                    <td class="py-2 px-3">${getStatusBadge(t.status)}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ================= PROFESSIONAL EXCEL EXPORT =================
+        function exportMasterExcel() {
+            if (!getPermissions().canExportMaster) {
+                showToast("Access denied: Master sheet is for Admin & Supervisor.");
+                return;
+            }
+            const scoped = getScopedTickets();
+            const headers = ["Ticket No", "Date & Time Reported", "Reported By", "Department", "Asset Name", "Location", "Fault Type", "Priority", "Description", "Assigned To", "Response Time", "Status", "Closed By", "Closure Date"];
+            
+            let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`;
+            html += `<head><meta charset="UTF-8"><style>
+                body { font-family: 'Inter', Arial, sans-serif; }
+                .title { font-size: 16pt; font-weight: bold; color: #16213e; background: #f8fafc; padding: 12px; text-align: center; }
+                .header-row { background-color: #16213e; color: #ffffff; font-weight: bold; font-size: 12pt; text-align: center; height: 35px; }
+                .summary-header { background-color: #e85d2a; color: #ffffff; font-weight: bold; font-size: 12pt; }
+                td { padding: 10px; font-size: 11pt; border: 1px solid #cbd5e1; vertical-align: middle; }
+                .text-center { text-align: center; }
+                .font-bold { font-weight: bold; }
+            </style></head><body>`;
+            html += `<table>`;
+            html += `<tr><td colspan="14" class="title">SHARM DUNES CASINO — MASTER MAINTENANCE REPORT (${getCairoDateTime().dateStr})</td></tr>`;
+            html += `<tr><td colspan="14"></td></tr>`;
+            html += `<tr><td colspan="4" class="summary-header">DEPARTMENT SUMMARY MATRIX</td><td colspan="10"></td></tr>`;
+            html += `<tr style="background:#e2e8f0; font-weight:bold; font-size:11pt;"><td>Department</td><td>Total Tickets</td><td>Active / Open</td><td>Closed</td><td colspan="10"></td></tr>`;
+            DEPARTMENTS.forEach(d => {
+                const total = scoped.filter(t => t.dept === d).length;
+                const closed = scoped.filter(t => t.dept === d && t.status === 'Closed').length;
+                const open = total - closed;
+                if(total > 0) {
+                    html += `<tr><td style="font-size:11pt; font-weight:bold;">${escapeHtml(d)}</td><td class="text-center font-bold" style="font-size:11pt;">${total}</td><td class="text-center" style="font-size:11pt; color:#d97706; font-weight:bold;">${open}</td><td class="text-center" style="font-size:11pt; color:#059669; font-weight:bold;">${closed}</td><td colspan="10"></td></tr>`;
+                }
+            });
+            html += `<tr><td colspan="14"></td></tr>`;
+            html += `<tr><td colspan="14" class="summary-header">COMPLETE MAINTENANCE TICKETS LOG</td></tr>`;
+            html += `<tr class="header-row">`;
+            headers.forEach(h => html += `<td>${h}</td>`);
+            html += `</tr>`;
+            scoped.forEach(t => {
+                html += `<tr>`;
+                html += `<td class="font-bold text-center" style="color:#16213e;">${escapeHtml(t.ticketNo)}</td>`;
+                html += `<td class="text-center">${escapeHtml(formatDisplayDate(t.dateReported, 'datetime'))}</td>`;
+                html += `<td>${escapeHtml(t.reportedBy)}</td>`;
+                html += `<td class="font-bold">${escapeHtml(t.dept)}</td>`;
+                html += `<td>${escapeHtml(t.assetName)}</td>`;
+                html += `<td>${escapeHtml(t.location)}</td>`;
+                html += `<td>${escapeHtml(t.faultType)}</td>`;
+                html += `<td class="text-center font-bold">${escapeHtml(t.priority)}</td>`;
+                html += `<td>${escapeHtml(t.description)}</td>`;
+                html += `<td>${escapeHtml(t.assignedTo)}</td>`;
+                html += `<td class="text-center">${escapeHtml(formatDisplayDate(t.responseTime, 'duration') || '-')}</td>`;
+                html += `<td class="text-center font-bold">${escapeHtml(t.status)}</td>`;
+                html += `<td>${escapeHtml(t.closedBy || '')}</td>`;
+                html += `<td class="text-center">${escapeHtml(formatDisplayDate(t.closureDate, 'date') || '')}</td>`;
+                html += `</tr>`;
+            });
+            html += `</table></body></html>`;
+            downloadExcelFile(html, `Master_Maintenance_Report_${getCairoDateTime().dateStr}.xls`);
+            showToast("Master Excel report generated successfully!");
+        }
+
+        function exportActiveExcel() {
+            const activeTickets = getScopedTickets().filter(t => t.status !== 'Closed');
+            const headers = ["Ticket No", "Date Reported", "Reported By", "Department", "Asset Name", "Location", "Fault Type", "Priority", "Description", "Assigned To", "Status"];
+            
+            let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`;
+            html += `<head><meta charset="UTF-8"><style>
+                body { font-family: 'Inter', Arial, sans-serif; }
+                .title { font-size: 16pt; font-weight: bold; color: #b45309; background: #fef3c7; padding: 12px; text-align: center; }
+                .header-row { background-color: #d97706; color: #ffffff; font-weight: bold; font-size: 12pt; text-align: center; height: 35px; }
+                td { padding: 10px; font-size: 11pt; border: 1px solid #cbd5e1; vertical-align: middle; }
+                .text-center { text-align: center; }
+                .font-bold { font-weight: bold; }
+            </style></head><body>`;
+            html += `<table>`;
+            html += `<tr><td colspan="11" class="title">SHARM DUNES CASINO — ACTIVE & PENDING TICKETS REPORT</td></tr>`;
+            html += `<tr><td colspan="11"></td></tr>`;
+            html += `<tr class="header-row">`;
+            headers.forEach(h => html += `<td>${h}</td>`);
+            html += `</tr>`;
+            activeTickets.forEach(t => {
+                html += `<tr>`;
+                html += `<td class="font-bold text-center">${escapeHtml(t.ticketNo)}</td>`;
+                html += `<td class="text-center">${escapeHtml(formatDisplayDate(t.dateReported, 'datetime'))}</td>`;
+                html += `<td>${escapeHtml(t.reportedBy)}</td>`;
+                html += `<td class="font-bold">${escapeHtml(t.dept)}</td>`;
+                html += `<td>${escapeHtml(t.assetName)}</td>`;
+                html += `<td>${escapeHtml(t.location)}</td>`;
+                html += `<td>${escapeHtml(t.faultType)}</td>`;
+                html += `<td class="text-center font-bold" style="color:#dc2626;">${escapeHtml(t.priority)}</td>`;
+                html += `<td>${escapeHtml(t.description)}</td>`;
+                html += `<td>${escapeHtml(t.assignedTo)}</td>`;
+                html += `<td class="text-center font-bold" style="color:#d97706;">${escapeHtml(t.status)}</td>`;
+                html += `</tr>`;
+            });
+            html += `</table></body></html>`;
+            downloadExcelFile(html, `Active_Tickets_Report_${getCairoDateTime().dateStr}.xls`);
+            showToast("Active Tickets Excel report generated!");
+        }
+
+        function exportDeptSummaryExcel() {
+            if (!getPermissions().canExportAnalytics) {
+                showToast("Access denied: Analytics export is for Admin & Supervisor.");
+                return;
+            }
+            const scoped = getScopedTickets();
+            let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`;
+            html += `<head><meta charset="UTF-8"><style>
+                body { font-family: 'Inter', Arial, sans-serif; }
+                .title { font-size: 16pt; font-weight: bold; color: #16213e; background: #e2e8f0; padding: 12px; text-align: center; }
+                .header-row { background-color: #16213e; color: #ffffff; font-weight: bold; font-size: 12pt; text-align: center; height: 35px; }
+                td { padding: 10px; font-size: 11pt; border: 1px solid #cbd5e1; vertical-align: middle; }
+                .text-center { text-align: center; }
+                .font-bold { font-weight: bold; }
+            </style></head><body>`;
+            html += `<table>`;
+            html += `<tr><td colspan="6" class="title">SHARM DUNES CASINO — DEPARTMENT PERFORMANCE & ANALYTICS</td></tr>`;
+            html += `<tr><td colspan="6"></td></tr>`;
+            html += `<tr class="header-row"><td>Department</td><td>Total Logs</td><td>Open / Active</td><td>Closed</td><td>Critical Issues</td><td>Resolution Rate</td></tr>`;
+            DEPARTMENTS.forEach(d => {
+                const total = scoped.filter(t => t.dept === d).length;
+                const closed = scoped.filter(t => t.dept === d && t.status === 'Closed').length;
+                const open = total - closed;
+                const critical = scoped.filter(t => t.dept === d && t.priority === 'Critical').length;
+                const rate = total > 0 ? Math.round((closed / total) * 100) + '%' : '0%';
+                html += `<tr>`;
+                html += `<td class="font-bold">${escapeHtml(d)}</td>`;
+                html += `<td class="text-center font-bold">${total}</td>`;
+                html += `<td class="text-center" style="color:#d97706; font-weight:bold;">${open}</td>`;
+                html += `<td class="text-center" style="color:#059669; font-weight:bold;">${closed}</td>`;
+                html += `<td class="text-center" style="color:#dc2626; font-weight:bold;">${critical}</td>`;
+                html += `<td class="text-center font-bold">${rate}</td>`;
+                html += `</tr>`;
+            });
+            html += `</table></body></html>`;
+            downloadExcelFile(html, `Department_Analytics_${getCairoDateTime().dateStr}.xls`);
+            showToast("Department Analytics report generated!");
+        }
+
+        function downloadExcelFile(htmlContent, fileName) {
+            const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function setQuickFilter(chip) {
+            currentQuickFilter = chip;
+            document.querySelectorAll('#quick-chips button').forEach(btn => {
+                btn.classList.remove('chip-active');
+                if (btn.getAttribute('data-chip') === chip) {
+                    btn.classList.add('chip-active');
+                }
+            });
+            renderTicketsView();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const btnTable = document.getElementById('btn-view-table');
+            const btnCards = document.getElementById('btn-view-cards');
+            const tableCont = document.getElementById('tickets-table-container');
+            const cardsCont = document.getElementById('tickets-cards-container');
+            if (mode === 'table') {
+                btnTable.className = "px-2.5 py-1 rounded text-xs font-bold bg-dunes-navy text-white transition";
+                btnCards.className = "px-2.5 py-1 rounded text-xs font-bold text-slate-500 hover:text-dunes-navy transition";
+                tableCont.classList.remove('hidden');
+                cardsCont.classList.add('hidden');
+            } else {
+                btnCards.className = "px-2.5 py-1 rounded text-xs font-bold bg-dunes-navy text-white transition";
+                btnTable.className = "px-2.5 py-1 rounded text-xs font-bold text-slate-500 hover:text-dunes-navy transition";
+                cardsCont.classList.remove('hidden');
+                tableCont.classList.add('hidden');
+            }
+            renderTicketsView();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-dept').value = 'ALL';
+            document.getElementById('filter-status').value = 'ALL';
+            document.getElementById('filter-priority').value = 'ALL';
+            setQuickFilter('ALL');
+        }
+
+        function getFaultIcon(faultType) {
+            const icons = {
+                'Hardware': '<i class="fas fa-microchip text-blue-500"></i>',
+                'Software': '<i class="fas fa-laptop-code text-indigo-500"></i>',
+                'Network': '<i class="fas fa-wifi text-cyan-500"></i>',
+                'Plumbing': '<i class="fas fa-faucet text-sky-600"></i>',
+                'Electrical': '<i class="fas fa-bolt text-amber-500"></i>',
+                'HVAC / AC': '<i class="fas fa-snowflake text-teal-500"></i>',
+                'Display / LED': '<i class="fas fa-tv text-purple-500"></i>',
+                'Furniture': '<i class="fas fa-chair text-amber-800"></i>'
+            };
+            return icons[faultType] || '<i class="fas fa-tools text-slate-500"></i>';
+        }
+
+        function renderTicketsView() {
+            const searchInput = document.getElementById('search-input');
+            const filterDept = document.getElementById('filter-dept');
+            const filterStatus = document.getElementById('filter-status');
+            const filterPriority = document.getElementById('filter-priority');
+            const search = searchInput ? searchInput.value.toLowerCase() : '';
+            const fDept = filterDept ? filterDept.value : 'ALL';
+            const fStatus = filterStatus ? filterStatus.value : 'ALL';
+            const fPrio = filterPriority ? filterPriority.value : 'ALL';
+            const perms = getPermissions();
+            const scoped = getScopedTickets();
+
+            const filtered = scoped.filter(t => {
+                if (currentQuickFilter === 'ACTIVE' && t.status === 'Closed') return false;
+                if (currentQuickFilter === 'CLOSED' && t.status !== 'Closed') return false;
+                if (currentQuickFilter === 'CRITICAL' && t.priority !== 'Critical') return false;
+                const matchSearch = (t.ticketNo || '').toLowerCase().includes(search) ||
+                                    (t.reportedBy || '').toLowerCase().includes(search) ||
+                                    (t.assetName || '').toLowerCase().includes(search) ||
+                                    (t.location || '').toLowerCase().includes(search) ||
+                                    (t.description || '').toLowerCase().includes(search);
+                const matchDept = fDept === 'ALL' || t.dept === fDept;
+                const matchStatus = fStatus === 'ALL' || t.status === fStatus;
+                const matchPrio = fPrio === 'ALL' || t.priority === fPrio;
+                return matchSearch && matchDept && matchStatus && matchPrio;
+            });
+            const reversed = filtered.slice().reverse();
+            const tbody = document.getElementById('tickets-table-body');
+            if (tbody) {
+                if (reversed.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-slate-400 font-medium">No maintenance tickets match your filters.</td></tr>`;
+                } else {
+                    tbody.innerHTML = reversed.map(t => `
+                        <tr class="hover:bg-slate-50/90 transition group align-top">
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                                <button onclick="openViewModal('${escapeHtml(t.ticketNo)}')" class="font-mono font-extrabold text-dunes-navy hover:text-dunes-orange transition text-left block">
+                                    ${escapeHtml(t.ticketNo)}
+                                </button>
+                                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(formatDisplayDate(t.dateReported, 'datetime'))}</span>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold text-[11px]">${escapeHtml(t.dept)}</span>
+                                <div class="text-slate-500 mt-1 font-medium">${escapeHtml(t.reportedBy)}</div>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <div class="font-bold text-slate-800">${escapeHtml(t.assetName)}</div>
+                                <div class="text-[11px] text-slate-400"><i class="fas fa-map-marker-alt text-dunes-orange/70 mr-1"></i>${escapeHtml(t.location)}</div>
+                            </td>
+                            <td class="py-3.5 px-4 min-w-[240px] max-w-md">
+                                <div class="font-semibold text-slate-700 flex items-center gap-1.5">
+                                    ${getFaultIcon(t.faultType)} <span>${escapeHtml(t.faultType)}</span>
+                                </div>
+                                <p class="text-slate-500 break-words whitespace-pre-line leading-snug mt-0.5" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</p>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">${getPriorityBadge(t.priority)}</td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                                <div class="font-bold text-slate-700">${escapeHtml(t.assignedTo)}</div>
+                                <div class="text-[11px] font-mono text-slate-400">${escapeHtml(formatDisplayDate(t.responseTime, 'duration') || 'Pending')}</div>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">${getStatusBadge(t.status)}</td>
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button onclick="openViewModal('${escapeHtml(t.ticketNo)}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-1.5 rounded-lg transition" title="Quick View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    ${perms.canUpdate ? `
+                                    <button onclick="openUpdateModal('${escapeHtml(t.ticketNo)}')" class="bg-dunes-navy hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition" title="Update Ticket">
+                                        <i class="fas fa-edit"></i>
+                                    </button>` : ''}
+                                    ${perms.canDelete ? `
+                                    <button onclick="deleteTicket('${escapeHtml(t.ticketNo)}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition" title="Delete Ticket">
+                                        <i class="fas fa-trash"></i>
+                                    </button>` : ''}
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+            const cardsCont = document.getElementById('tickets-cards-container');
+            if (cardsCont) {
+                if (reversed.length === 0) {
+                    cardsCont.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-medium bg-white rounded-xl border border-slate-200">No maintenance tickets match your filters.</div>`;
+                } else {
+                    cardsCont.innerHTML = reversed.map(t => {
+                        const borderPrio = t.priority === 'Critical' ? 'border-t-4 border-t-red-600' : 
+                                           t.priority === 'High' ? 'border-t-4 border-t-amber-500' : 'border-t-4 border-t-dunes-navy';
+                        return `
+                        <div class="dash-card p-5 flex flex-col justify-between space-y-4 ${borderPrio}">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <span class="font-mono font-extrabold text-dunes-navy text-sm">${escapeHtml(t.ticketNo)}</span>
+                                        <span class="text-[11px] font-mono text-slate-400 block">${escapeHtml(formatDisplayDate(t.dateReported, 'datetime'))}</span>
+                                    </div>
+                                    ${getStatusBadge(t.status)}
+                                </div>
+                                <div class="mt-3">
+                                    <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                                        ${getFaultIcon(t.faultType)} <span>${escapeHtml(t.assetName)}</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">
+                                        <span class="font-semibold text-dunes-orange">${escapeHtml(t.dept)}</span> • ${escapeHtml(t.location)}
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100 break-words whitespace-pre-line">
+                                    ${escapeHtml(t.description)}
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    ${getPriorityBadge(t.priority)}
+                                    <span class="text-[11px] font-semibold text-slate-500"><i class="fas fa-user-cog mr-1"></i>${escapeHtml(t.assignedTo)}</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openViewModal('${escapeHtml(t.ticketNo)}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded font-bold transition">View</button>
+                                    ${perms.canUpdate ? `
+                                    <button onclick="openUpdateModal('${escapeHtml(t.ticketNo)}')" class="bg-dunes-navy hover:bg-slate-700 text-white px-2.5 py-1 rounded font-bold transition">Edit</button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function openViewModal(ticketNo) {
+            const t = tickets.find(x => x.ticketNo === ticketNo);
+            if (!t) return;
+            const perms = getPermissions();
+            document.getElementById('view-ticket-no').textContent = t.ticketNo;
+            document.getElementById('view-ticket-dept').textContent = t.dept;
+            document.getElementById('view-asset').textContent = `${t.assetName} (${t.faultType})`;
+            document.getElementById('view-location').innerHTML = `<i class="fas fa-map-marker-alt text-dunes-orange mr-1"></i> ${escapeHtml(t.location)}`;
+            document.getElementById('view-status').innerHTML = getStatusBadge(t.status);
+            document.getElementById('view-priority').innerHTML = getPriorityBadge(t.priority);
+            document.getElementById('view-desc').textContent = t.description;
+            document.getElementById('view-reporter').textContent = t.reportedBy;
+            document.getElementById('view-date').textContent = formatDisplayDate(t.dateReported, 'datetime');
+            document.getElementById('view-assigned').textContent = t.assignedTo;
+            document.getElementById('view-sla').textContent = formatDisplayDate(t.responseTime, 'duration') || 'Pending';
+            const closureBox = document.getElementById('view-closure-box');
+            if (t.status === 'Closed' && (t.closedBy || t.closureDate)) {
+                closureBox.classList.remove('hidden');
+                document.getElementById('view-closed-by').textContent = t.closedBy || 'N/A';
+                document.getElementById('view-closure-date').textContent = formatDisplayDate(t.closureDate, 'date') || 'N/A';
+            } else {
+                closureBox.classList.add('hidden');
+            }
+            const editBtn = document.getElementById('view-edit-btn');
+            if (perms.canUpdate) {
+                editBtn.classList.remove('hidden');
+                editBtn.onclick = () => {
+                    closeViewModal();
+                    openUpdateModal(t.ticketNo);
+                };
+            } else {
+                editBtn.classList.add('hidden');
+            }
+            const modal = document.getElementById('view-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeViewModal() {
+            const modal = document.getElementById('view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function getPriorityBadge(p) {
+            const colors = {
+                'Critical': 'bg-red-100 text-red-700 border-red-200',
+                'High': 'bg-amber-100 text-amber-800 border-amber-200',
+                'Medium': 'bg-lime-100 text-lime-800 border-lime-200',
+                'Low': 'bg-blue-100 text-blue-700 border-blue-200'
+            };
+            return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${colors[p] || ''}">${escapeHtml(p)}</span>`;
+        }
+
+        function getStatusBadge(s) {
+            if (s === 'Closed') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Closed</span>`;
+            if (s === 'In Progress') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">In Progress</span>`;
+            return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${escapeHtml(s)}</span>`;
+        }
+
+        function handleCreateTicket(e) {
+            e.preventDefault();
+            const cairoNow = getCairoDateTime();
+            const newTicket = {
+                ticketNo: generateNextTicketNo(),
+                dateReported: cairoNow.fullStr,
+                reportedBy: document.getElementById('inp-reporter').value.trim(),
+                dept: document.getElementById('inp-dept').value,
+                assetName: document.getElementById('inp-asset-name').value.trim(),
+                location: document.getElementById('inp-location').value.trim(),
+                faultType: document.getElementById('inp-fault-type').value,
+                priority: document.getElementById('inp-priority').value,
+                description: document.getElementById('inp-desc').value.trim(),
+                assignedTo: document.getElementById('inp-assigned').value,
+                startTime: "",
+                finishTime: "",
+                responseTime: "Pending",
+                status: "Open",
+                closedBy: "",
+                closureDate: ""
+            };
+            tickets.push(newTicket);
+            localStorage.setItem('dunes_emb_tickets', JSON.stringify(tickets));
+            refreshAllViews();
+            sendToGoogleSheets('create', newTicket);
+            document.getElementById('new-ticket-form').reset();
+            showToast(`Ticket ${newTicket.ticketNo} submitted successfully!`);
+            switchTab('tickets');
+        }
+
+        function deleteTicket(ticketNo) {
+            if (!getPermissions().canDelete) {
+                showToast("Access denied: Admins only can delete tickets.");
+                return;
+            }
+            if (!confirm(`Are you sure you want to delete ticket ${ticketNo}?`)) return;
+            
+            tickets = tickets.filter(t => t.ticketNo !== ticketNo);
+            localStorage.setItem('dunes_emb_tickets', JSON.stringify(tickets));
+            
+            refreshAllViews();
+            sendToGoogleSheets('delete', { ticketNo: ticketNo });
+            showToast(`Ticket ${ticketNo} deleted successfully!`);
+        }
+
+        function openUpdateModal(ticketNo) {
+            if (!getPermissions().canUpdate) {
+                showToast("Access denied: Update requires Admin or Supervisor role.");
+                return;
+            }
+            const t = tickets.find(x => x.ticketNo === ticketNo);
+            if (!t) return;
+            const cairoNow = getCairoDateTime();
+            document.getElementById('upd-ticket-no').value = t.ticketNo;
+            document.getElementById('modal-ticket-id').textContent = `${t.ticketNo} • ${t.dept}`;
+            document.getElementById('modal-asset-info').textContent = `${t.assetName} (${t.location})`;
+            document.getElementById('modal-desc-info').textContent = t.description;
+            document.getElementById('upd-status').value = t.status;
+            document.getElementById('upd-assigned').value = t.assignedTo;
+            document.getElementById('upd-start').value = t.startTime;
+            document.getElementById('upd-finish').value = t.finishTime;
+            document.getElementById('upd-closed-by').value = t.closedBy || (currentUser ? currentUser.fullName : '');
+            document.getElementById('upd-closure-date').value = formatDisplayDate(t.closureDate, 'date') || cairoNow.dateStr;
+            const modal = document.getElementById('update-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('update-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleUpdateTicket(e) {
+            e.preventDefault();
+            if (!getPermissions().canUpdate) return;
+            const ticketNo = document.getElementById('upd-ticket-no').value;
+            const idx = tickets.findIndex(x => x.ticketNo === ticketNo);
+            if (idx === -1) return;
+            const start = document.getElementById('upd-start').value;
+            const finish = document.getElementById('upd-finish').value;
+            let respTime = tickets[idx].responseTime;
+            if (start && finish) {
+                const [sh, sm] = start.split(':').map(Number);
+                const [fh, fm] = finish.split(':').map(Number);
+                let diffMins = (fh * 60 + fm) - (sh * 60 + sm);
+                if (diffMins < 0) diffMins += 24 * 60;
+                const hrs = String(Math.floor(diffMins / 60)).padStart(2, '0');
+                const mins = String(diffMins % 60).padStart(2, '0');
+                respTime = `${hrs}:${mins}:00`;
+            }
+            tickets[idx].status = document.getElementById('upd-status').value;
+            tickets[idx].assignedTo = document.getElementById('upd-assigned').value;
+            tickets[idx].startTime = start;
+            tickets[idx].finishTime = finish;
+            tickets[idx].responseTime = respTime;
+            tickets[idx].closedBy = document.getElementById('upd-closed-by').value.trim();
+            tickets[idx].closureDate = tickets[idx].status === 'Closed' ? document.getElementById('upd-closure-date').value : '';
+            localStorage.setItem('dunes_emb_tickets', JSON.stringify(tickets));
+            refreshAllViews();
+            sendToGoogleSheets('update', tickets[idx]);
+            closeModal();
+            showToast(`Ticket ${ticketNo} updated!`);
+        }
+
+        async function fetchUsersFromSheets() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getUsers`);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    usersList = data.map(u => ({ ...u, deptScope: u.deptScope || 'ALL' }));
+                    localStorage.setItem('dunes_emb_users', JSON.stringify(usersList));
+                    renderUsersTable();
+                }
+            } catch (err) {
+                console.error("Users fetch error:", err);
+            }
+        }
+
+        async function fetchFromGoogleSheets(showAlert = false) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            const syncBtn = document.getElementById('btn-sync-daily');
+            if (syncBtn) syncBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Syncing...`;
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    tickets = data;
+                    localStorage.setItem('dunes_emb_tickets', JSON.stringify(tickets));
+                    refreshAllViews();
+                    if (showAlert) showToast("Data synchronized successfully from Google Sheets!");
+                }
+            } catch (err) {
+                console.error("Google Sheets fetch error:", err);
+                if (showAlert) showToast("Failed to sync with Google Sheets!");
+            } finally {
+                if (syncBtn) syncBtn.innerHTML = `<i class="fas fa-sync-alt"></i> Sync Sheets`;
+            }
+        }
+
+        async function sendToGoogleSheets(action, payload) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const targetObj = (payload && (payload.user || payload.ticket)) ? (payload.user || payload.ticket) : payload;
+                const bodyData = action === 'addUser'
+                    ? { action, user: targetObj, ...targetObj }
+                    : { action, ticket: targetObj, ...targetObj };
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(bodyData)
+                });
+            } catch (err) {
+                console.error("Google Sheets sync error:", err);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            if(!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+    </script>
+</body>
+</html>
