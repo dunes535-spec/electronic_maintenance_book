@@ -102,17 +102,12 @@
             </form>
         </div>
     </div>
-
     <!-- Top Brand Header -->
     <header class="bg-dunes-navy text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-                <div class="bg-white p-2 rounded-lg shadow flex items-center justify-center w-12 h-12">
-                    <svg viewBox="0 0 100 80" class="w-10 h-8">
-                        <circle cx="55" cy="18" r="9" fill="#f59e0b"/>
-                        <path d="M10,60 Q45,55 52,28 Q58,52 90,62 Q50,65 10,60 Z" fill="#e85d2a"/>
-                        <path d="M15,68 Q50,65 85,68" stroke="#e85d2a" stroke-width="3" fill="none"/>
-                    </svg>
+                <div id="header-logo-box" class="bg-white px-3 py-1.5 rounded-xl shadow flex items-center justify-center h-16 min-w-[148px]">
+                    <!-- Embedded SVG Logo injected by JS -->
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -137,7 +132,6 @@
                 </button>
             </div>
         </div>
-
         <!-- Navigation Tabs -->
         <nav class="bg-white text-slate-600 border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-6 overflow-x-auto">
@@ -162,7 +156,6 @@
             </div>
         </nav>
     </header>
-
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <!-- ================= TAB 1: DASHBOARD ================= -->
@@ -222,7 +215,6 @@
                 </div>
             </div>
         </section>
-
         <!-- ================= TAB 2: MAINTENANCE REQUESTS ================= -->
         <section id="tab-tickets" class="hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -304,7 +296,6 @@
             </div>
             <div id="tickets-cards-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
-
         <!-- ================= TAB: DAILY OPERATIONS REPORT ================= -->
         <section id="tab-daily-report" class="hidden space-y-4 max-w-5xl mx-auto">
             <div class="dash-card p-4 flex flex-wrap items-center justify-between gap-4 no-print">
@@ -328,7 +319,6 @@
                     </button>
                 </div>
             </div>
-
             <div id="printable-report" class="dash-card p-6 space-y-4 text-xs">
                 <div class="border-b border-slate-200 pb-3 flex justify-between items-center">
                     <div>
@@ -340,7 +330,6 @@
                         <div id="report-display-date" class="text-sm font-extrabold text-dunes-orange">---</div>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
                         <div class="text-[10px] text-slate-500 font-bold uppercase">Total Tickets</div>
@@ -355,7 +344,6 @@
                         <div id="rep-closed" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
                     </div>
                 </div>
-
                 <div class="space-y-2">
                     <h4 class="text-xs font-bold text-dunes-navy uppercase tracking-wider">Daily Activity Log</h4>
                     <div class="border rounded-xl overflow-hidden">
@@ -375,10 +363,9 @@
                         </table>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 gap-8 pt-6 text-[11px]">
                     <div class="border-t border-slate-300 pt-2">
-                        <div class="font-bold text-slate-700">Maintenance Supervisor</div>
+                        <div class="font-bold text-slate-700">IT & Maintenance Specialist</div>
                         <div class="text-slate-400 mt-0.5">Signature & Stamp</div>
                     </div>
                     <div class="border-t border-slate-300 pt-2 text-right">
@@ -388,7 +375,6 @@
                 </div>
             </div>
         </section>
-
         <!-- ================= TAB: PROFESSIONAL EXCEL EXPORT CENTER ================= -->
         <section id="tab-export-center" class="hidden space-y-6 max-w-5xl mx-auto">
             <div class="dash-card p-6 bg-gradient-to-br from-dunes-navy to-slate-900 text-white">
@@ -443,7 +429,6 @@
                 </div>
             </div>
         </section>
-
         <!-- ================= TAB 3: SUBMIT NEW TICKET ================= -->
         <section id="tab-new-ticket" class="hidden max-w-4xl mx-auto">
             <div class="dash-card overflow-hidden">
@@ -452,7 +437,7 @@
                         <h2 class="text-lg font-bold">New Maintenance Request</h2>
                         <p class="text-xs text-slate-300">Log a new technical or facility fault into the Electronic Maintenance Book</p>
                     </div>
-                    <span id="preview-ticket-no" class="bg-dunes-orange px-3 py-1 rounded text-xs font-bold tracking-wider">DUN-2026-0001</span>
+                    <span id="preview-ticket-no" class="bg-dunes-orange px-3 py-1 rounded text-xs font-bold tracking-wider">DUN-0001</span>
                 </div>
                 <form id="new-ticket-form" onsubmit="handleCreateTicket(event)" class="p-6 space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -519,7 +504,6 @@
                 </form>
             </div>
         </section>
-
         <!-- ================= TAB 4: USER MANAGEMENT (ADMIN ONLY) ================= -->
         <section id="tab-users" class="hidden max-w-5xl mx-auto space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -560,7 +544,6 @@
                         </button>
                     </form>
                 </div>
-
                 <div class="dash-card overflow-hidden md:col-span-2">
                     <div class="bg-dunes-navy px-5 py-4 text-white flex justify-between items-center">
                         <div>
@@ -586,13 +569,12 @@
             </div>
         </section>
     </main>
-
     <!-- ================= MODAL: QUICK VIEW TICKET DETAILS ================= -->
     <div id="view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
             <div class="bg-dunes-navy text-white px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-2.5">
-                    <span id="view-ticket-no" class="bg-dunes-orange px-2.5 py-1 rounded text-xs font-mono font-bold">DUN-2026-0000</span>
+                    <span id="view-ticket-no" class="bg-dunes-orange px-2.5 py-1 rounded text-xs font-mono font-bold">DUN-0000</span>
                     <span id="view-ticket-dept" class="text-xs text-slate-300 font-semibold">---</span>
                 </div>
                 <button onclick="closeViewModal()" class="text-slate-300 hover:text-white"><i class="fas fa-times text-lg"></i></button>
@@ -642,6 +624,9 @@
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
+                    <button id="view-pdf-btn" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-1.5 transition">
+                        <i class="fas fa-file-pdf"></i> Print / Save PDF
+                    </button>
                     <button onclick="closeViewModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 font-bold hover:bg-slate-50">Close</button>
                     <button id="view-edit-btn" class="hidden px-4 py-2 rounded-lg bg-dunes-navy text-white font-bold hover:bg-slate-800">
                         <i class="fas fa-edit mr-1"></i> Update Ticket
@@ -650,7 +635,6 @@
             </div>
         </div>
     </div>
-
     <!-- ================= MODAL: UPDATE / CLOSE TICKET ================= -->
     <div id="update-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
@@ -700,7 +684,7 @@
                         <input type="time" id="upd-finish" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Closed By (Technician)</label>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Closed By (Specialist)</label>
                         <input type="text" id="upd-closed-by" placeholder="e.g., Mr. Azer" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div>
@@ -715,13 +699,11 @@
             </form>
         </div>
     </div>
-
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 bg-dunes-navy text-white px-5 py-3 rounded-lg shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
         <i class="fas fa-check-circle text-emerald-400"></i>
         <span id="toast-msg">Action completed!</span>
     </div>
-
     <!-- ================= SECURE JAVASCRIPT LOGIC ================= -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxmFz2pmZgIvqIC0xXbb1siydTRxArhA6BKbdNAQkaI230FsgizPnHAv_7Q4YCVhIR/exec"; 
@@ -743,6 +725,22 @@
         let deptChartInst = null;
         let priorityChartInst = null;
 
+        // ================= EMBEDDED BRAND LOGO (SVG) =================
+        function getDunesLogoSVG(width = 138, height = 54) {
+            return `
+            <svg viewBox="0 0 240 155" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" aria-label="Sharm Dunes Casino Logo">
+                <!-- Gold Sun -->
+                <ellipse cx="136" cy="15" rx="10" ry="13" fill="#e5b124"/>
+                <!-- Main Orange Dune Ribbon (above text) -->
+                <path d="M16,44 Q64,62 117,36 L123,46 Q146,84 218,88 L215,101 Q137,96 112,56 Q62,74 12,57 Z" fill="#d85b28"/>
+                <!-- Thin Inner Dune Curve -->
+                <path d="M116,48 C74,63 72,92 186,96" fill="none" stroke="#d85b28" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Brand Typography (safely below dunes) -->
+                <text x="120" y="128" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="400" letter-spacing="1.2" fill="#16213e">SHARM DUNES</text>
+                <text x="120" y="149" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="7.5" fill="#16213e">CASINO</text>
+            </svg>`;
+        }
+
         function escapeHtml(val) {
             return String(val ?? '')
                 .replace(/&/g, '&amp;')
@@ -751,7 +749,6 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
-
         function getPermissions(user = currentUser) {
             const role = user ? user.role : 'Guest';
             return {
@@ -763,23 +760,19 @@
                 canExportAnalytics: role === 'Admin' || role === 'Supervisor'
             };
         }
-
         function getScopedTickets() {
             if (!currentUser || currentUser.role === 'Admin' || !currentUser.deptScope || currentUser.deptScope === 'ALL') {
                 return tickets;
             }
             return tickets.filter(t => t.dept === currentUser.deptScope);
         }
-
         function formatDisplayDate(rawVal, mode = 'auto') {
             if (!rawVal) return "";
             let str = String(rawVal).trim();
             str = str.replace(/\s*\([^)]*\)?/g, '');
             str = str.replace(/\s*GMT[+-]\d{4}/gi, '');
             str = str.trim();
-
             if (!str || str === '-' || str.toLowerCase() === 'pending') return str;
-
             if (mode === 'duration' || /\b1899\b/.test(str)) {
                 const timeMatch = str.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
                 if (timeMatch) {
@@ -791,7 +784,6 @@
                 }
                 return "";
             }
-
             const parsed = new Date(str);
             if (!isNaN(parsed.getTime())) {
                 const c = getCairoDateTime(parsed);
@@ -799,10 +791,8 @@
                 if (mode === 'datetime') return c.fullStr;
                 return str.includes(':') ? c.fullStr : c.dateStr;
             }
-
             return str;
         }
-
         function getCairoDateTime(dateObj = new Date()) {
             const options = {
                 timeZone: 'Africa/Cairo',
@@ -828,7 +818,6 @@
                 fullStr: `${partMap.year}-${partMap.month}-${partMap.day} ${partMap.hour}:${partMap.minute}`
             };
         }
-
         function setTodayInDailyReport(syncFromSheets = false) {
             const todayCairo = getCairoDateTime().dateStr;
             const picker = document.getElementById('report-date-picker');
@@ -839,8 +828,9 @@
                 renderDailyReport();
             }
         }
-
         document.addEventListener('DOMContentLoaded', () => {
+            const headerLogoBox = document.getElementById('header-logo-box');
+            if (headerLogoBox) headerLogoBox.innerHTML = getDunesLogoSVG(138, 54);
             populateDropdowns();
             if (currentUser) {
                 applySessionUI(currentUser);
@@ -848,16 +838,13 @@
             document.getElementById('live-date').textContent = new Date().toLocaleDateString('en-GB', {
                 timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
             });
-
             setTodayInDailyReport(false);
             refreshAllViews();
-
             if (GOOGLE_SCRIPT_URL) {
                 fetchUsersFromSheets();
                 fetchFromGoogleSheets(false);
             }
         });
-
         async function handleLogin(e) {
             e.preventDefault();
             const u = document.getElementById('login-user').value.trim().toLowerCase();
@@ -882,20 +869,17 @@
             }
             loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login to System`;
         }
-
         function applySessionUI(user) {
             const perms = getPermissions(user);
             document.getElementById('login-overlay').classList.add('hidden');
             const scopeText = user.deptScope && user.deptScope !== 'ALL' ? ` • ${user.deptScope}` : '';
             document.getElementById('logged-user-display').textContent = `${user.fullName} (${user.role}${scopeText})`;
-
             const navUsers = document.getElementById('nav-users');
             if (perms.canManageUsers) {
                 navUsers.classList.remove('hidden');
             } else {
                 navUsers.classList.add('hidden');
             }
-
             const btnMaster = document.getElementById('btn-export-master');
             const btnAnalytics = document.getElementById('btn-export-analytics');
             if (btnMaster) {
@@ -908,16 +892,13 @@
                 btnAnalytics.classList.toggle('opacity-50', !perms.canExportAnalytics);
                 btnAnalytics.classList.toggle('cursor-not-allowed', !perms.canExportAnalytics);
             }
-
             const inpDept = document.getElementById('inp-dept');
             if (inpDept && user.role === 'Staff' && user.deptScope && user.deptScope !== 'ALL') {
                 inpDept.value = user.deptScope;
             }
-
             refreshAllViews();
             renderUsersTable();
         }
-
         function logoutSystem() {
             currentUser = null;
             sessionStorage.removeItem('dunes_current_user');
@@ -928,7 +909,6 @@
             switchTab('dashboard');
             showToast("System locked.");
         }
-
         function handleAddUser(e) {
             e.preventDefault();
             if (!getPermissions().canManageUsers) {
@@ -955,7 +935,6 @@
             e.target.reset();
             showToast(`User ${newUser.username} created & saved!`);
         }
-
         function deleteUser(username) {
             if (!getPermissions().canManageUsers) return;
             if (username === DEFAULT_ADMIN.username) {
@@ -971,13 +950,11 @@
             renderUsersTable();
             showToast(`User ${username} removed.`);
         }
-
         function getRoleBadge(role) {
             if (role === 'Admin') return 'bg-purple-100 text-purple-800';
             if (role === 'Supervisor') return 'bg-amber-100 text-amber-800';
             return 'bg-blue-100 text-blue-800';
         }
-
         function renderUsersTable() {
             const tbody = document.getElementById('users-table-body');
             if(!tbody) return;
@@ -1002,7 +979,6 @@
                 </tr>`;
             }).join('');
         }
-
         function populateDropdowns() {
             const deptSelect = document.getElementById('inp-dept');
             const filterDept = document.getElementById('filter-dept');
@@ -1011,14 +987,12 @@
             deptSelect.innerHTML = '';
             if (filterDept) filterDept.innerHTML = '<option value="ALL">All Departments</option>';
             if (newUserDept) newUserDept.innerHTML = '<option value="ALL">All Departments</option>';
-
             DEPARTMENTS.forEach(d => {
                 deptSelect.innerHTML += `<option value="${d}">${d}</option>`;
                 if(filterDept) filterDept.innerHTML += `<option value="${d}">${d}</option>`;
                 if(newUserDept) newUserDept.innerHTML += `<option value="${d}">${d}</option>`;
             });
         }
-
         function switchTab(tabId) {
             if (tabId === 'users' && !getPermissions().canManageUsers) {
                 showToast("Access denied: Admins only.");
@@ -1051,19 +1025,33 @@
                 renderCharts();
             }
         }
-
+        // Gap-filling numbering: reuses the lowest missing ticket number after deletions
         function generateNextTicketNo() {
-            const nextNum = tickets.length + 1;
-            return `DUN-2026-${String(nextNum).padStart(4, '0')}`;
+            const usedNumbers = new Set();
+            for (const t of (tickets || [])) {
+                const raw = String(t.ticketNo || t.id || '').trim();
+                const match = raw.match(/(\d+)$/);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (!Number.isNaN(num) && num > 0) {
+                        usedNumbers.add(num);
+                    }
+                }
+            }
+            let nextNum = 1;
+            while (usedNumbers.has(nextNum)) {
+                nextNum++;
+            }
+            return `DUN-${String(nextNum).padStart(4, '0')}`;
         }
-
         function refreshAllViews() {
             updateKPIs();
             renderCharts();
             renderTicketsView();
             renderDailyReport();
+            const previewEl = document.getElementById('preview-ticket-no');
+            if (previewEl) previewEl.textContent = generateNextTicketNo();
         }
-
         function updateKPIs() {
             const scoped = getScopedTickets();
             const total = scoped.length;
@@ -1085,7 +1073,6 @@
             if(cCrit) cCrit.textContent = critical;
             if(cClos) cClos.textContent = closed;
         }
-
         function renderCharts() {
             const scoped = getScopedTickets();
             const deptCounts = DEPARTMENTS.map(d => scoped.filter(t => t.dept === d).length);
@@ -1144,45 +1131,36 @@
                 });
             }
         }
-
         function renderDailyReport() {
             const picker = document.getElementById('report-date-picker');
             if (!picker) return;
             if (!picker.value) picker.value = getCairoDateTime().dateStr;
             const selectedDate = picker.value;
-
             const dateDisplay = document.getElementById('report-display-date');
             if (dateDisplay) dateDisplay.textContent = selectedDate;
-
             const scoped = getScopedTickets();
             const dayTickets = scoped.filter(t => {
                 if (!t.dateReported) return false;
                 const cleanDate = formatDisplayDate(t.dateReported, 'date');
                 return cleanDate === selectedDate;
             });
-
             const total = dayTickets.length;
             const closed = dayTickets.filter(t => t.status === 'Closed').length;
             const open = total - closed;
-
             document.getElementById('rep-total').textContent = total;
             document.getElementById('rep-open').textContent = open;
             document.getElementById('rep-closed').textContent = closed;
-
             const tbody = document.getElementById('report-table-body');
             if (!tbody) return;
-
             if (dayTickets.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 font-medium">No maintenance tickets recorded for ${escapeHtml(selectedDate)}.</td></tr>`;
                 return;
             }
-
             tbody.innerHTML = dayTickets.map(t => {
                 const cleanDate = formatDisplayDate(t.dateReported, 'datetime');
                 let timeOnly = "";
                 const timeMatch = cleanDate.match(/(\d{1,2}:\d{2})/);
                 if (timeMatch) timeOnly = timeMatch[1];
-
                 return `
                 <tr class="hover:bg-slate-50">
                     <td class="py-2 px-3 font-mono font-bold text-dunes-navy">${escapeHtml(t.ticketNo)}</td>
@@ -1195,7 +1173,244 @@
                 </tr>`;
             }).join('');
         }
-
+        // ================= PRINT SINGLE TICKET AS PDF =================
+        function printSingleTicketPDF(ticketNo) {
+            const t = (tickets || []).find(item => String(item.ticketNo) === String(ticketNo));
+            if (!t) {
+                showToast('Ticket not found!');
+                return;
+            }
+            const dateReported = formatDisplayDate(t.dateReported, 'datetime') || '-';
+            const responseTime = formatDisplayDate(t.responseTime, 'duration') || (t.responseTime || 'Pending');
+            const closureDate = formatDisplayDate(t.closureDate, 'date') || '-';
+            const generatedAt = getCairoDateTime().fullStr;
+            const prioColor = t.priority === 'Critical' ? '#dc2626' :
+                              t.priority === 'High' ? '#d97706' :
+                              t.priority === 'Medium' ? '#65a30d' : '#2563eb';
+            const statusColor = t.status === 'Closed' ? '#059669' :
+                                t.status === 'In Progress' ? '#7c3aed' : '#d97706';
+            const printWindow = window.open('', '_blank', 'width=860,height=780');
+            if (!printWindow) {
+                showToast('Please allow pop-ups to print PDF.');
+                return;
+            }
+            const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>${escapeHtml(t.ticketNo)} - Sharm Dunes Casino EMB</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Inter, Arial, sans-serif;
+            margin: 0;
+            padding: 28px;
+            color: #1e293b;
+            background: #ffffff;
+            font-size: 12px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #16213e;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #e85d2a;
+            text-transform: uppercase;
+        }
+        .brand h1 {
+            margin: 2px 0 0 0;
+            font-size: 18px;
+            color: #16213e;
+        }
+        .brand-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+        .ticket-box {
+            text-align: right;
+        }
+        .ticket-no {
+            background: #16213e;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: 800;
+            display: inline-block;
+        }
+        .ticket-date {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .field {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 9px 12px;
+            background: #f8fafc;
+        }
+        .label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+        .value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            word-break: break-word;
+        }
+        .desc-box {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #e85d2a;
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            background: #ffffff;
+        }
+        .desc-text {
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: #1e293b;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-top: 4px;
+        }
+        .section-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #16213e;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin: 18px 0 10px 0;
+        }
+        .footer-sigs {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 45px;
+            gap: 40px;
+        }
+        .sig {
+            flex: 1;
+            border-top: 1px solid #334155;
+            padding-top: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .sig span {
+            display: block;
+            font-weight: 400;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .print-meta {
+            margin-top: 28px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 9.5px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+        }
+        @media print {
+            body { padding: 10px; }
+            @page { size: A4 portrait; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">
+            ${getDunesLogoSVG(156, 96)}
+            <div>
+                <div class="brand-title">Sharm Dunes Casino</div>
+                <h1>Operations Ticket Report</h1>
+                <div class="brand-sub">Electronic Maintenance Book (EMB) — Detailed Ticket Copy</div>
+            </div>
+        </div>
+        <div class="ticket-box">
+            <div class="ticket-no">${escapeHtml(t.ticketNo)}</div>
+            <div class="ticket-date">Reported: ${escapeHtml(dateReported)}</div>
+        </div>
+    </div>
+    <div class="badges">
+        <span class="badge" style="background:${statusColor};">Status: ${escapeHtml(t.status || 'Open')}</span>
+        <span class="badge" style="background:${prioColor};">Priority: ${escapeHtml(t.priority || 'Medium')}</span>
+    </div>
+    <div class="section-title">1. Request Details</div>
+    <div class="grid">
+        <div class="field"><div class="label">Department</div><div class="value">${escapeHtml(t.dept || '-')}</div></div>
+        <div class="field"><div class="label">Reported By</div><div class="value">${escapeHtml(t.reportedBy || '-')}</div></div>
+        <div class="field"><div class="label">Asset / Equipment Name</div><div class="value">${escapeHtml(t.assetName || '-')}</div></div>
+        <div class="field"><div class="label">Location</div><div class="value">${escapeHtml(t.location || '-')}</div></div>
+        <div class="field"><div class="label">Fault Type</div><div class="value">${escapeHtml(t.faultType || '-')}</div></div>
+        <div class="field"><div class="label">Date & Time Reported</div><div class="value">${escapeHtml(dateReported)}</div></div>
+    </div>
+    <div class="desc-box">
+        <div class="label">Fault Description / Details</div>
+        <div class="desc-text">${escapeHtml(t.description || '-')}</div>
+    </div>
+    <div class="section-title">2. Technical Action & Closure</div>
+    <div class="grid">
+        <div class="field"><div class="label">Assigned Team</div><div class="value">${escapeHtml(t.assignedTo || '-')}</div></div>
+        <div class="field"><div class="label">Response Time / SLA</div><div class="value">${escapeHtml(responseTime)}</div></div>
+        <div class="field"><div class="label">Start Time</div><div class="value">${escapeHtml(t.startTime || '-')}</div></div>
+        <div class="field"><div class="label">Finish Time</div><div class="value">${escapeHtml(t.finishTime || '-')}</div></div>
+        <div class="field"><div class="label">Closed By (Specialist)</div><div class="value">${escapeHtml(t.closedBy || '-')}</div></div>
+        <div class="field"><div class="label">Closure Date</div><div class="value">${escapeHtml(closureDate)}</div></div>
+    </div>
+    <div class="footer-sigs">
+        <div class="sig">IT & Maintenance Specialist<span>Name & Signature</span></div>
+        <div class="sig">Department Lead<span>Name & Signature</span></div>
+        <div class="sig">Operations Management<span>Signature & Stamp</span></div>
+    </div>
+    <div class="print-meta">
+        <span>SHARM DUNES CASINO — EMB System</span>
+        <span>Printed on: ${escapeHtml(generatedAt)} (Cairo Time)</span>
+    </div>
+    <script>
+        window.onload = function() {
+            window.focus();
+            window.print();
+        };
+    <\/script>
+</body>
+</html>`;
+            printWindow.document.open();
+            printWindow.document.write(html);
+            printWindow.document.close();
+        }
         // ================= PROFESSIONAL EXCEL EXPORT =================
         function exportMasterExcel() {
             if (!getPermissions().canExportMaster) {
@@ -1255,7 +1470,6 @@
             downloadExcelFile(html, `Master_Maintenance_Report_${getCairoDateTime().dateStr}.xls`);
             showToast("Master Excel report generated successfully!");
         }
-
         function exportActiveExcel() {
             const activeTickets = getScopedTickets().filter(t => t.status !== 'Closed');
             const headers = ["Ticket No", "Date Reported", "Reported By", "Department", "Asset Name", "Location", "Fault Type", "Priority", "Description", "Assigned To", "Status"];
@@ -1294,7 +1508,6 @@
             downloadExcelFile(html, `Active_Tickets_Report_${getCairoDateTime().dateStr}.xls`);
             showToast("Active Tickets Excel report generated!");
         }
-
         function exportDeptSummaryExcel() {
             if (!getPermissions().canExportAnalytics) {
                 showToast("Access denied: Analytics export is for Admin & Supervisor.");
@@ -1333,7 +1546,6 @@
             downloadExcelFile(html, `Department_Analytics_${getCairoDateTime().dateStr}.xls`);
             showToast("Department Analytics report generated!");
         }
-
         function downloadExcelFile(htmlContent, fileName) {
             const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel' });
             const link = document.createElement("a");
@@ -1343,7 +1555,6 @@
             link.click();
             document.body.removeChild(link);
         }
-
         function setQuickFilter(chip) {
             currentQuickFilter = chip;
             document.querySelectorAll('#quick-chips button').forEach(btn => {
@@ -1354,7 +1565,6 @@
             });
             renderTicketsView();
         }
-
         function setViewMode(mode) {
             currentViewMode = mode;
             const btnTable = document.getElementById('btn-view-table');
@@ -1374,7 +1584,6 @@
             }
             renderTicketsView();
         }
-
         function resetFilters() {
             document.getElementById('search-input').value = '';
             document.getElementById('filter-dept').value = 'ALL';
@@ -1382,7 +1591,6 @@
             document.getElementById('filter-priority').value = 'ALL';
             setQuickFilter('ALL');
         }
-
         function getFaultIcon(faultType) {
             const icons = {
                 'Hardware': '<i class="fas fa-microchip text-blue-500"></i>',
@@ -1396,7 +1604,6 @@
             };
             return icons[faultType] || '<i class="fas fa-tools text-slate-500"></i>';
         }
-
         function renderTicketsView() {
             const searchInput = document.getElementById('search-input');
             const filterDept = document.getElementById('filter-dept');
@@ -1408,7 +1615,6 @@
             const fPrio = filterPriority ? filterPriority.value : 'ALL';
             const perms = getPermissions();
             const scoped = getScopedTickets();
-
             const filtered = scoped.filter(t => {
                 if (currentQuickFilter === 'ACTIVE' && t.status === 'Closed') return false;
                 if (currentQuickFilter === 'CLOSED' && t.status !== 'Closed') return false;
@@ -1462,6 +1668,9 @@
                                     <button onclick="openViewModal('${escapeHtml(t.ticketNo)}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-1.5 rounded-lg transition" title="Quick View Details">
                                         <i class="fas fa-eye"></i>
                                     </button>
+                                    <button onclick="printSingleTicketPDF('${escapeHtml(t.ticketNo)}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2 py-1.5 rounded-lg text-[11px] font-semibold transition" title="Print / Save PDF">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </button>
                                     ${perms.canUpdate ? `
                                     <button onclick="openUpdateModal('${escapeHtml(t.ticketNo)}')" class="bg-dunes-navy hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition" title="Update Ticket">
                                         <i class="fas fa-edit"></i>
@@ -1513,6 +1722,7 @@
                                 </div>
                                 <div class="flex items-center gap-1">
                                     <button onclick="openViewModal('${escapeHtml(t.ticketNo)}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded font-bold transition">View</button>
+                                    <button onclick="printSingleTicketPDF('${escapeHtml(t.ticketNo)}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2 py-1 rounded font-bold transition" title="Print PDF"><i class="fas fa-file-pdf"></i></button>
                                     ${perms.canUpdate ? `
                                     <button onclick="openUpdateModal('${escapeHtml(t.ticketNo)}')" class="bg-dunes-navy hover:bg-slate-700 text-white px-2.5 py-1 rounded font-bold transition">Edit</button>
                                     ` : ''}
@@ -1523,7 +1733,6 @@
                 }
             }
         }
-
         function openViewModal(ticketNo) {
             const t = tickets.find(x => x.ticketNo === ticketNo);
             if (!t) return;
@@ -1547,6 +1756,10 @@
             } else {
                 closureBox.classList.add('hidden');
             }
+            const pdfBtn = document.getElementById('view-pdf-btn');
+            if (pdfBtn) {
+                pdfBtn.onclick = () => printSingleTicketPDF(t.ticketNo);
+            }
             const editBtn = document.getElementById('view-edit-btn');
             if (perms.canUpdate) {
                 editBtn.classList.remove('hidden');
@@ -1561,13 +1774,11 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
-
         function closeViewModal() {
             const modal = document.getElementById('view-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
-
         function getPriorityBadge(p) {
             const colors = {
                 'Critical': 'bg-red-100 text-red-700 border-red-200',
@@ -1577,13 +1788,11 @@
             };
             return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${colors[p] || ''}">${escapeHtml(p)}</span>`;
         }
-
         function getStatusBadge(s) {
             if (s === 'Closed') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Closed</span>`;
             if (s === 'In Progress') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">In Progress</span>`;
             return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${escapeHtml(s)}</span>`;
         }
-
         function handleCreateTicket(e) {
             e.preventDefault();
             const cairoNow = getCairoDateTime();
@@ -1613,7 +1822,6 @@
             showToast(`Ticket ${newTicket.ticketNo} submitted successfully!`);
             switchTab('tickets');
         }
-
         function deleteTicket(ticketNo) {
             if (!getPermissions().canDelete) {
                 showToast("Access denied: Admins only can delete tickets.");
@@ -1628,7 +1836,6 @@
             sendToGoogleSheets('delete', { ticketNo: ticketNo });
             showToast(`Ticket ${ticketNo} deleted successfully!`);
         }
-
         function openUpdateModal(ticketNo) {
             if (!getPermissions().canUpdate) {
                 showToast("Access denied: Update requires Admin or Supervisor role.");
@@ -1651,13 +1858,11 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
-
         function closeModal() {
             const modal = document.getElementById('update-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
-
         function handleUpdateTicket(e) {
             e.preventDefault();
             if (!getPermissions().canUpdate) return;
@@ -1689,7 +1894,6 @@
             closeModal();
             showToast(`Ticket ${ticketNo} updated!`);
         }
-
         async function fetchUsersFromSheets() {
             if (!GOOGLE_SCRIPT_URL) return;
             try {
@@ -1704,7 +1908,6 @@
                 console.error("Users fetch error:", err);
             }
         }
-
         async function fetchFromGoogleSheets(showAlert = false) {
             if (!GOOGLE_SCRIPT_URL) return;
             const syncBtn = document.getElementById('btn-sync-daily');
@@ -1725,7 +1928,6 @@
                 if (syncBtn) syncBtn.innerHTML = `<i class="fas fa-sync-alt"></i> Sync Sheets`;
             }
         }
-
         async function sendToGoogleSheets(action, payload) {
             if (!GOOGLE_SCRIPT_URL) return;
             try {
@@ -1733,7 +1935,6 @@
                 const bodyData = action === 'addUser'
                     ? { action, user: targetObj, ...targetObj }
                     : { action, ticket: targetObj, ...targetObj };
-
                 await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
@@ -1744,7 +1945,6 @@
                 console.error("Google Sheets sync error:", err);
             }
         }
-
         function showToast(msg) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toast-msg');
